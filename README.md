@@ -168,7 +168,18 @@ PI Controller와 Kalman Filter를 적용한 결과 목표 평균 속도 **0.2 m/
 * 실제 실험을 통한 제어 성능 검증 및 Fine-Tuning 수행
 
 ---
+# Demo
 
+https://youtu.be/58KGEQGptdk
+
+실제 STM32F767ZI 기반 DC Motor Speed Control System의 동작 영상입니다.
+
+- PI Controller
+- Kalman Filter
+- Encoder Feedback
+- STM32CubeMonitor 실시간 속도 모니터링
+
+---
 ## Technical Report
 
 프로젝트의 설계 과정과 실험 결과는 아래 보고서에 정리되어 있습니다.
