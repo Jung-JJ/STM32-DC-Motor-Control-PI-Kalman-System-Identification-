@@ -35,7 +35,7 @@ STM32F746NG를 이용하여 DC 기어모터의 정밀 속도 제어 시스템을
 
 | Item              | Specification                           |
 | ----------------- | --------------------------------------- |
-| MCU               | STM32F746NG                             |
+| MCU               | STM32F767ZI                             |
 | Motor             | JGA25-371 DC Geared Motor (1:34)        |
 | Encoder           | 12 CPR (X4 Quadrature, 1632 Counts/Rev) |
 | PWM               | TIM1 Center-Aligned PWM                 |
