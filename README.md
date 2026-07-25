@@ -9,7 +9,12 @@ STM32F767ZI를 이용하여 DC 기어모터의 정밀 속도 제어 시스템을
 추정된 전달함수를 기반으로 MATLAB Control System Designer(SISOTOOL)에서 PI Controller를 설계하였으며, Tustin(Bilinear) 변환을 통해 디지털 PI Controller를 구현하여 STM32에 적용하였습니다.
 
 또한 엔코더의 양자화 오차와 측정 노이즈를 감소시키기 위해 1차 Kalman Filter를 적용하여 속도 추정값을 안정화하였습니다.
+---
+## 사진
 
+<p align="center">
+<img src="images/hardware_setup.jpg" width="700">
+</p>
 ---
 
 ## 시스템 블록도
