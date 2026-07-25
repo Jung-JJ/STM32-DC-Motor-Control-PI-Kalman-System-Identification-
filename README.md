@@ -2,7 +2,7 @@
 
 ## 프로젝트 소개
 
-STM32F746NG를 이용하여 DC 기어모터의 정밀 속도 제어 시스템을 구현하였습니다.
+STM32F767ZI를 이용하여 DC 기어모터의 정밀 속도 제어 시스템을 구현하였습니다.
 
 엔코더를 이용하여 모터의 회전 속도를 측정하고, MATLAB System Identification Toolbox를 이용하여 실제 모터의 전달함수를 추정하였습니다.
 
@@ -158,7 +158,7 @@ PI Controller와 Kalman Filter를 적용한 결과 목표 평균 속도 **0.2 m/
 * MATLAB Control System Designer를 이용한 PI Controller 설계
 * Tustin(Bilinear) 변환을 통한 Digital PI Controller 구현
 * Kalman Filter를 이용한 엔코더 속도 노이즈 감소
-* STM32F746NG 기반 실시간 폐루프 속도 제어 시스템 구현
+* STM32F767ZI 기반 실시간 폐루프 속도 제어 시스템 구현
 * 실제 실험을 통한 제어 성능 검증 및 Fine-Tuning 수행
 
 ---
