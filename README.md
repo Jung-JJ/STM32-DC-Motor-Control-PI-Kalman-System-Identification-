@@ -6,9 +6,9 @@ STM32F767ZI를 이용하여 DC 기어모터의 정밀 속도 제어 시스템을
 
 엔코더를 이용하여 모터의 회전 속도를 측정하고, MATLAB System Identification Toolbox를 이용하여 실제 모터의 전달함수를 추정하였습니다.
 
-추정된 전달함수를 기반으로 MATLAB Control System Designer(SISOTOOL)에서 PI Controller를 설계하였으며, Tustin(Bilinear) 변환을 통해 디지털 PI Controller를 구현하여 STM32에 적용하였습니다.
+초기에 추정한 전달함수를 기반으로 MATLAB Control System Designer(SISOTOOL)에서 PI Controller를 설계하였으며, Tustin(Bilinear) 변환을 통해 디지털 PI Controller를 구현하여 STM32에 적용하였습니다.
 
-또한 엔코더의 양자화 오차와 측정 노이즈를 감소시키기 위해 1차 Kalman Filter를 적용하여 속도 추정값을 안정화하였습니다.
+또한 엔코더의 양자화 오차와 측정 노이즈를 감소시키기 위해 1차 Kalman Filter를 구현하고, 저장한 속도 로그에 적용해 변동이 줄어드는 것을 MATLAB에서 확인하였습니다.
 
 ## 사진
 
@@ -73,9 +73,11 @@ TIM1을 이용하여 Center-Aligned PWM을 생성하였으며, TIM3 Encoder Inte
 모터의 입력(PWM)과 출력(속도) 데이터를 기반으로 다음과 같은 1차 전달함수를 도출하였습니다.
 
 ```math
-G(s)=\frac{0.00507}{0.135s+1}
+G(s)=\frac{0.0053}{0.04s+1}
 ```
-추정된 전달함수를 기반으로 PI Controller를 설계하였습니다.
+입력은 PWM 듀티(%), 출력은 속도(m/s)입니다. CCR 0에서 3000까지의 스텝 응답을 다시 분석한 값입니다.
+
+PI Controller는 초기 추정 모델 `0.00507 / (0.135s + 1)`로 설계하였습니다. 이후 스텝 데이터를 재분석해 위 모델로 수정하였습니다.
 
 ---
 
@@ -91,23 +93,29 @@ MATLAB Control System Designer(SISOTOOL)를 이용하여 PI Controller를 설계
 <img src="images/sisotool.png" width="900">
 </p>
 
+위 화면은 초기 모델 기준입니다. 모델의 입력은 듀티(%)인데 코드의 출력은 CCR(0~5400)이라, 실제 루프 이득이 설계의 1/54이었습니다.
+
 ---
 
 ## 3. Kalman Filter
 
 엔코더 속도는 Tick 기반 계산으로 인해 양자화 오차와 측정 노이즈가 발생합니다.
 
-이를 보완하기 위해 1차 Kalman Filter를 적용하여 속도 추정값을 계산하였으며, Raw Encoder 속도와 Kalman Filter 적용 후 속도를 비교하여 노이즈 감소 효과를 확인하였습니다.
+이를 보완하기 위해 1차 Kalman Filter를 적용하여 속도 추정값을 계산하였으며, MATLAB에서 Raw Encoder 속도와 Kalman Filter 적용 후 속도를 비교하여 노이즈 감소 효과를 확인하였습니다.
 
 <p align="center">
 <img src="images/kalman_result.png" width="900">
 </p>
 
+저장한 속도 로그에 MATLAB으로 필터를 적용한 결과입니다.
+
 ---
 
 # Experimental Result
 
-PI Controller와 Kalman Filter를 적용한 결과 목표 평균 속도 **0.2 m/s**를 안정적으로 추종하였습니다.
+PI 제어로 평균 속도 **0.2 m/s**를 유지하였습니다. 그래프는 필터를 적용하기 전의 엔코더 속도입니다.
+
+여러 시험 중 가장 좋은 결과이며, 공개 코드와 게인이 다를 수 있습니다.
 
 <p align="center">
 <img src="images/final_response.png" width="900">
@@ -118,13 +126,13 @@ PI Controller와 Kalman Filter를 적용한 결과 목표 평균 속도 **0.2 m/
 | 항목                    | 결과                          |
 | --------------------- | --------------------------- |
 | 목표 속도                 | **0.200 m/s**               |
-| 평균 정상상태 속도            | **0.19999 m/s**             |
-| 평균 정상상태 오차            | **약 0.006 %**                |
+| 평균 정상상태 속도            | **약 0.2 m/s**               |
+| 평균 정상상태 오차            | **0.1 % 이내**                 |
 | 목표 속도 도달 시간 (Reach Time) | **약 0.86 s**                |
 | 최대 속도                 | **약 0.2126 m/s**            |
-| 최대 오버슈트               | **약 6.3 %**                 |
+| 최대 오버슈트               | **약 6.3 % (엔코더 1카운트)**     |
 | 제어 주기                 | **10 ms**                   |
-| 속도 추정                 | **1st Order Kalman Filter** |
+| 기록한 속도                | **엔코더 측정값 (필터 전)**       |
 
 ---
 
@@ -163,7 +171,7 @@ PI Controller와 Kalman Filter를 적용한 결과 목표 평균 속도 **0.2 m/
 * 실제 모터의 속도 응답 데이터를 이용하여 System Identification 수행
 * MATLAB Control System Designer를 이용한 PI Controller 설계
 * Tustin(Bilinear) 변환을 통한 Digital PI Controller 구현
-* Kalman Filter를 이용한 엔코더 속도 노이즈 감소
+* Kalman Filter를 이용한 엔코더 속도 노이즈 감소 (MATLAB에서 확인)
 * STM32F767ZI 기반 실시간 폐루프 속도 제어 시스템 구현
 * 실제 실험을 통한 제어 성능 검증 및 Fine-Tuning 수행
 
