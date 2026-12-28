@@ -93,7 +93,7 @@ MATLAB Control System Designer(SISOTOOL)를 이용하여 PI Controller를 설계
 <img src="images/sisotool.png" width="900">
 </p>
 
-위 화면은 초기 모델 기준입니다. 모델의 입력은 듀티(%)인데 코드의 출력은 CCR(0~5400)이라, 실제 루프 이득이 설계의 1/54이었습니다.
+위 화면은 초기 모델로 설계한 화면입니다.
 
 ---
 
@@ -178,7 +178,7 @@ PI 제어로 평균 속도 **0.2 m/s**를 유지하였습니다. 그래프는 �
 ---
 # Demo
 
-https://youtu.be/58KGEQGptdk
+[DC 모터 속도 제어 동작 영상](https://youtu.be/58KGEQGptdk)
 
 실제 STM32F767ZI 기반 DC Motor Speed Control System의 동작 영상입니다.
 
@@ -200,5 +200,5 @@ https://youtu.be/58KGEQGptdk
 * Kalman Filter 구현
 * 실험 결과 및 제어 성능 분석
 
-📁 **docs/Report.pdf**
+프로젝트 보고서: [Word](docs/Report.docx), [PDF](docs/Report.pdf)
 
